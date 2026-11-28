@@ -1,15 +1,16 @@
 import React from "react";
-import blogData from "../data/blog";
+import Header from './Header.jsx';
+import About from './About.jsx';
+import ArticleList from "./ArticleList.jsx";
+import blogData from "../data/blog.js";
 
-console.log(blogData);
-
-function App() {
+export default function App() {
   return (
     <div className="App">
-      You're on your own from here! Follow the deliverables; test things out in
-      the browser as you write your code; and good luck!
+      <Header name="Peter's Blog" />
+      <About image="https://via.placeholder.com/215" about="Hello My Name is Peter Waweru i am a junior software engineer, welcome to my personal blog." />
+      <ArticleList posts={blogData.posts}/>
     </div>
   );
 }
 
-export default App;

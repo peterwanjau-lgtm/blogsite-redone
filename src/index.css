@@ -1,59 +1,130 @@
-:root {
-  --bg: #282c34;
-  --header: #fff;
-  --link: #61dafb;
-  --text: hsla(0, 0%, 100%, 0.88);
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap");
+
+/* ---------- Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: "Merriweather", "Georgia", serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: var(--bg);
-  color: var(--text);
-}
-
-h1,
-h3 {
-  font-size: 2em;
-  font-family: Montserrat, sans-serif;
-  font-weight: 900;
+  font-family: "Inter", sans-serif;
+  background-color: #f6f4f0;
+  color: #2b2b2b;
+  line-height: 1.6;
 }
 
 .App {
-  margin-left: auto;
-  margin-right: auto;
-  padding: 2.5rem 1rem;
-  max-width: 700px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(135deg, #1e1e2f 0%, #3a3a5c 100%);
+  color: #fff;
+  text-align: center;
+  padding: 3.5rem 1rem;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 header h1 {
-  font-size: 3em;
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  letter-spacing: 1px;
 }
 
+header h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: #e8a33d;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+/* ---------- About / Aside ---------- */
 aside {
   display: flex;
-  margin-bottom: 3rem;
+  align-items: center;
+  gap: 1.5rem;
+  background: #fff;
+  margin: 2rem auto;
+  padding: 1.75rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 aside img {
-  width: 50px;
-  height: 50px;
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
   border-radius: 50%;
-  margin-right: 1rem;
-  background-color: black;
+  border: 4px solid #e8a33d;
+  flex-shrink: 0;
 }
 
+aside p {
+  font-size: 1.05rem;
+  color: #555;
+  font-style: italic;
+}
+
+/* ---------- Article List ---------- */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0 1rem;
+}
+
+/* ---------- Article Cards ---------- */
 article {
-  margin-bottom: 3rem;
+  background: #fff;
+  padding: 1.75rem 2rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-article p {
-  margin-top: 0.25rem;
+article:hover {
+  transform: translateY(-4px);
+  border-left-color: #e8a33d;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 article h3 {
-  color: var(--link);
-  margin-bottom: 0rem;
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  color: #1e1e2f;
+  margin-bottom: 0.35rem;
+}
+
+article small {
+  display: block;
+  color: #e8a33d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+}
+
+article p {
+  color: #555;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  aside {
+    flex-direction: column;
+    text-align: center;
+  }
 }
